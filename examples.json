@@ -1,0 +1,39 @@
+{
+  "_comment": "Examples only. Keyboard Manager never reads this file. Copy any rule you want into keyboard-manager.json, which sits next to the exe and is created the first time you run it, then press 'Reload file' in the window.",
+  "version": 1,
+  "enabled": true,
+  "startWithWindows": false,
+  "rules": [
+    {
+      "id": "example-key-to-key",
+      "from": "CapsLock",
+      "to": "Escape",
+      "enabled": true
+    },
+    {
+      "id": "example-key-to-shortcut",
+      "from": "CapsLock",
+      "to": "Ctrl+Shift+S",
+      "enabled": true
+    },
+    {
+      "id": "example-shortcut-to-shortcut",
+      "from": "Ctrl+Q",
+      "to": "Ctrl+W",
+      "enabled": true
+    },
+    {
+      "id": "example-only-in-chrome",
+      "from": "Ctrl+D",
+      "to": "Escape",
+      "app": "chrome.exe",
+      "enabled": true
+    },
+    {
+      "id": "example-disabled-rule",
+      "from": "Ctrl+Alt+P",
+      "to": "PrintScreen",
+      "enabled": false
+    }
+  ]
+}
