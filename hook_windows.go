@@ -82,7 +82,13 @@ func stopHook() {
 	}
 }
 
-func hookProc(nCode int32, wParam, lParam uintptr) uintptr {
+func hookProc(nCode int32, wParam, lParam uintptr) (ret uintptr) {
+	// A panic inside a system callback would take the whole process down.
+	defer func() {
+		if r := recover(); r != nil {
+			ret = nextHook(nCode, wParam, lParam)
+		}
+	}()
 	if nCode < 0 {
 		return nextHook(nCode, wParam, lParam)
 	}
@@ -239,6 +245,11 @@ func isExtendedKey(vk uint16) bool {
 
 func startAppWatcher() {
 	go func() {
+		defer func() {
+			if r := recover(); r != nil {
+				reportCrash(r)
+			}
+		}()
 		for {
 			updateForegroundApp()
 			engine.SafetyCheck(func(vk uint16) bool {
