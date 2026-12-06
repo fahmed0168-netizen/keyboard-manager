@@ -1,0 +1,19 @@
+Keyboard Manager 1.0.0
+=====================
+
+A small keyboard remapper for Windows 10 and 11.
+
+1. Double-click KeyboardManager.exe.
+2. It opens a window and puts a green icon next to the clock.
+3. Click "Add", then "Press keys" and type the shortcut you want to catch.
+   Type the shortcut you want sent in the second box. Save.
+
+Closing the window keeps it running in the tray.
+Right-click the tray icon to switch remapping off, or to quit.
+
+Settings are in keyboard-manager.json, in this same folder. You can edit it by
+hand and press "Reload file" in the window.
+
+No installer and no admin rights. Delete this folder to remove it.
+
+Full notes: https://github.com/fahmed0168-netizen/keyboard-manager
