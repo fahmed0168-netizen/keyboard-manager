@@ -30,7 +30,7 @@ program in front wins, otherwise the rule that applies to every program.
    [releases page](https://github.com/fahmed0168-netizen/keyboard-manager/releases).
 2. Unzip it anywhere, for example `C:\KeyboardManager`.
 3. Double-click `KeyboardManager.exe`. It opens a window and puts an icon next
-   to the clock.
+   to the clock. It starts with no rules, so nothing changes until you add one.
 
 No admin rights are needed. There is no installer: delete the folder to remove
 it.
@@ -47,9 +47,16 @@ it.
 
 ## Settings file
 
-The file is `keyboard-manager.json`, next to the exe (if that folder is not
-writable, it goes to `%APPDATA%\KeyboardManager\`). You can edit it by hand and
-press **Reload file** in the window.
+The program ships with **no settings file at all**. The first time you run it,
+it creates `keyboard-manager.json` next to the exe (or in
+`%APPDATA%\KeyboardManager\` if that folder is not writable), with no rules and
+remapping switched off. Nothing is remapped until you add a rule yourself.
+
+Adding a rule switches remapping on, so a new rule takes effect immediately.
+After that, the checkbox in the window is in charge.
+
+An existing `keyboard-manager.json` is never overwritten or rewritten by the
+program: it only reads it, unless you change something in the window.
 
 ```json
 {
@@ -58,11 +65,15 @@ press **Reload file** in the window.
   "startWithWindows": false,
   "rules": [
     { "id": "r1", "from": "CapsLock", "to": "Escape", "enabled": true },
-    { "id": "r2", "from": "Ctrl+Q", "to": "Alt+F4", "enabled": true },
+    { "id": "r2", "from": "Ctrl+Q", "to": "Ctrl+W", "enabled": true },
     { "id": "r3", "from": "Ctrl+D", "to": "Escape", "app": "chrome.exe", "enabled": true }
   ]
 }
 ```
+
+More examples, including a rule that is switched off, are in `examples.json`.
+That file is documentation only: the program never reads it. Copy anything you
+want from it into `keyboard-manager.json` and press **Reload file**.
 
 Shortcut names: `A`-`Z`, `0`-`9`, `F1`-`F24`, `Num0`-`Num9`, `CapsLock`,
 `Tab`, `Enter`, `Space`, `Backspace`, `Escape`, `Delete`, `Insert`, `Home`,
