@@ -25,8 +25,10 @@ type Config struct {
 	Rules            []Rule `json:"rules"`
 }
 
+// defaultConfig is what a fresh install starts with: no rules and remapping
+// off, so nothing is ever remapped before the user has saved a rule himself.
 func defaultConfig() *Config {
-	return &Config{Version: 1, Enabled: true, Rules: []Rule{}}
+	return &Config{Version: 1, Enabled: false, Rules: []Rule{}}
 }
 
 // configPath prefers a file next to the exe, and falls back to the user's
