@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "enabled": true,
+  "startWithWindows": false,
+  "rules": [
+    {
+      "id": "r1",
+      "from": "CapsLock",
+      "to": "Escape",
+      "enabled": true
+    },
+    {
+      "id": "r2",
+      "from": "Ctrl+Q",
+      "to": "Ctrl+W",
+      "enabled": true
+    },
+    {
+      "id": "r3",
+      "from": "Ctrl+D",
+      "to": "Escape",
+      "app": "chrome.exe",
+      "enabled": true
+    }
+  ]
+}
