@@ -192,9 +192,10 @@ func saveConfigNow() {
 func applyAndSave() {
 	idx, _ := Compile(cfg.Rules)
 	engine.SetRules(idx)
+	engine.SetEnabled(cfg.Enabled)
 	saveConfigNow()
 	refreshList()
-	updateStatus()
+	syncControls()
 }
 
 func newRuleID() string {
@@ -404,6 +405,11 @@ func onAdd() {
 	}
 	rule.ID = newRuleID()
 	cfg.Rules = append(cfg.Rules, *rule)
+	// The first rule the user adds switches remapping on, so it takes effect
+	// straight away instead of looking broken.
+	if !cfg.Enabled {
+		cfg.Enabled = true
+	}
 	applyAndSave()
 }
 
