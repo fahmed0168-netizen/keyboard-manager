@@ -3,6 +3,9 @@
 package main
 
 import (
+	"fmt"
+	"os"
+	"path/filepath"
 	"runtime"
 	"time"
 	"unsafe"
@@ -12,6 +15,13 @@ func timeNowNano() int64 { return time.Now().UnixNano() }
 
 func main() {
 	runtime.LockOSThread()
+	// A GUI program has nowhere to print a crash, so make it visible instead
+	// of vanishing silently.
+	defer func() {
+		if r := recover(); r != nil {
+			reportCrash(r)
+		}
+	}()
 
 	// Only one copy may run, otherwise two hooks would remap the same keys.
 	m, _, _ := procCreateMutexW.Call(0, 0, uintptr(unsafe.Pointer(u16p("Local\\KeyboardManager-7b31c4"))))
@@ -60,6 +70,20 @@ func main() {
 
 	engine.ReleaseAll()
 	stopHook()
+}
+
+// reportCrash shows the error in a message box and writes it next to the
+// settings file, so a failure is never silent.
+func reportCrash(r any) {
+	text := fmt.Sprint(r)
+	if cfgPath != "" {
+		logPath := filepath.Join(filepath.Dir(cfgPath), "keyboard-manager-error.log")
+		if f, err := os.OpenFile(logPath, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o644); err == nil {
+			fmt.Fprintf(f, "%s: %s\n", time.Now().Format(time.RFC3339), text)
+			f.Close()
+		}
+	}
+	messageBox(0, "Keyboard Manager hit an internal error and has to close:\n\n"+text, "Keyboard Manager", mbOK|mbIconError)
 }
 
 func findMainWindow() uintptr {
